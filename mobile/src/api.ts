@@ -102,7 +102,10 @@ export type EmergencyResult = {
   [key: string]: unknown;
 };
 
-const API_BASE_URL = (process.env.EXPO_PUBLIC_API_BASE_URL ?? "").trim().replace(/\/+$/, "");
+const DEFAULT_API_BASE_URL = "https://resqlink-api-dk-1bd5.vercel.app";
+const API_BASE_URL = (
+  (process.env.EXPO_PUBLIC_API_BASE_URL ?? "").trim() || DEFAULT_API_BASE_URL
+).replace(/\/+$/, "");
 
 export function getApiConfigurationIssue(): string {
   if (!/^https?:\/\//i.test(API_BASE_URL)) {
